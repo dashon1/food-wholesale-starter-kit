@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Business Wholesale Starter Kit</title>
+<style>
+:root {
+  --accent: #2d5a3d;
+  --accent-light: #3d7a52;
+  --ink: #1a2e1a;
+  --muted: #5a6b5c;
+  --rule: #c4d4c4;
+  --paper: #faf8f4;
+  --warm: #d4a574;
+  --warm-light: #f5ebe0;
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+@page { size: A4 portrait; margin: 14mm 12mm; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  position: relative;
+  min-height: 269mm;
+  padding: 20mm 16mm;
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+
+.cover {
+  min-height: 269mm;
+  background: linear-gradient(135deg, var(--accent) 0%, #1a3d28 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25mm 20mm;
+}
+.cover-header { text-align: center; }
+.cover-badge {
+  display: inline-block;
+  background: var(--warm);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 12mm;
+}
+.cover h1 {
+  font-size: 28pt;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 8mm;
+  letter-spacing: -0.5px;
+}
+.cover-subtitle {
+  font-size: 13pt;
+  opacity: 0.9;
+  line-height: 1.5;
+  max-width: 160mm;
+  margin: 0 auto;
+}
+.cover-hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20mm 0;
+}
+.cover-icon {
+  width: 80mm;
+  height: 80mm;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid rgba(255,255,255,0.3);
+}
+.cover-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20mm;
+  margin-top: auto;
+  padding-top: 15mm;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.stat-item { text-align: center; }
+.stat-num { font-size: 24pt; font-weight: 700; }
+.stat-label { font-size: 8pt; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+
+.running-header {
+  position: absolute;
+  top: 8mm;
+  left: 16mm;
+  right: 16mm;
+  height: 6mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.5pt;
+  color: var(--muted);
+  border-bottom: 0.5pt solid var(--rule);
+  padding-bottom: 2mm;
+}
+.running-header .left { font-weight: 600; color: var(--accent); }
+
+.running-footer {
+  position: absolute;
+  bottom: 8mm;
+  left: 16mm;
+  right: 16mm;
+  height: 6mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.5pt;
+  color: var(--muted);
+  border-top: 0.5pt solid var(--rule);
+  padding-top: 2mm;
+}
+
+.section-header {
+  margin-bottom: 12mm;
+}
+.section-num {
+  font-size: 8.5pt;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 3mm;
+}
+h2 {
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4mm;
+  line-height: 1.3;
+}
+.section-line {
+  width: 40mm;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 4mm;
+}
+.lead {
+  font-size: 11.5pt;
+  color: var(--muted);
+  margin: 4mm 0 8mm;
+  line-height: 1.6;
+}
+
+.toc {
+  background: var(--warm-light);
+  padding: 10mm;
+  border-radius: 8px;
+  margin-bottom: 10mm;
+}
+.toc-title {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6mm;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list li {
+  padding: 4mm 0;
+  border-bottom: 1px solid rgba(45,90,61,0.1);
+  display: flex;
+  justify-content: space-between;
+  font-size: 10pt;
+}
+.toc-list li:last-child { border-bottom: none; }
+.toc-list .toc-num { color: var(--accent); font-weight: 600; }
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.checklist li {
+  padding: 5mm 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-start;
+  gap: 4mm;
+}
+.checkbox {
+  width: 6mm;
+  height: 6mm;
+  border: 1.5pt solid var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 1mm;
+}
+.check-content { flex: 1; }
+.check-title { font-weight: 600; margin-bottom: 1mm; }
+.check-detail { font-size: 9pt; color: var(--muted); }
+
+.template-box {
+  background: white;
+  border: 1pt solid var(--rule);
+  border-radius: 6px;
+  padding: 8mm;
+  margin: 6mm 0;
+}
+.template-label {
+  font-size: 8pt;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4mm;
+}
+.template-field {
+  border-bottom: 1px dashed var(--rule);
+  padding: 3mm 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.info-card {
+  background: var(--accent);
+  color: white;
+  padding: 8mm 10mm;
+  border-radius: 8px;
+  margin: 8mm 0;
+}
+.info-card h4 {
+  margin: 0 0 4mm;
+  font-size: 11pt;
+}
+.info-card p { margin: 0; opacity: 0.9; font-size: 10pt; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  margin: 6mm 0;
+}
+th {
+  background: var(--accent);
+  color: white;
+  padding: 4mm 5mm;
+  text-align: left;
+  font-weight: 600;
+}
+td {
+  padding: 3.5mm 5mm;
+  border-bottom: 1px solid var(--rule);
+}
+tr:nth-child(even) { background: rgba(212,165,116,0.08); }
+
+.pill {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 7.5pt;
+  font-weight: 600;
+}
+.pill-green { background: #e8f5e9; color: #2e7d32; }
+.pill-amber { background: #fff3e0; color: #e65100; }
+.pill-blue { background: #e3f2fd; color: #1565c0; }
+
+.calculator-box {
+  background: linear-gradient(135deg, var(--warm-light) 0%, #f9f5f0 100%);
+  border: 2px solid var(--warm);
+  border-radius: 8px;
+  padding: 8mm;
+  margin: 8mm 0;
+}
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4mm 0;
+  border-bottom: 1px solid rgba(212,165,116,0.3);
+}
+.calc-row:last-child { border-bottom: none; }
+.calc-label { font-weight: 600; }
+.calc-value { font-size: 14pt; font-weight: 700; color: var(--accent); }
+.calc-total { background: var(--accent); color: white; padding: 4mm; border-radius: 4px; margin-top: 4mm; }
+
+.script-box {
+  background: white;
+  border-left: 4px solid var(--accent);
+  padding: 8mm;
+  margin: 6mm 0;
+}
+.script-header {
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4mm;
+  font-size: 11pt;
+}
+.script-text {
+  font-size: 10.5pt;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.email-template {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 6mm 0;
+}
+.email-header {
+  background: var(--accent);
+  color: white;
+  padding: 5mm 8mm;
+  font-weight: 600;
+}
+.email-body {
+  padding: 8mm;
+  font-size: 9.5pt;
+  line-height: 1.7;
+}
+.email-field {
+  background: rgba(212,165,116,0.15);
+  padding: 1mm 3mm;
+  border-radius: 3px;
+  display: inline;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 12mm;
+  margin: 8mm 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+.timeline-item {
+  position: relative;
+  padding: 6mm 0;
+  padding-left: 8mm;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -15.5mm;
+  top: 6mm;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.timeline-day {
+  font-size: 8pt;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2mm;
+}
+.timeline-title {
+  font-size: 11pt;
+  font-weight: 700;
+  margin-bottom: 2mm;
+}
+.timeline-desc { font-size: 9pt; color: var(--muted); }
+
+.key-point {
+  background: white;
+  border: 1px solid var(--rule);
+  padding: 6mm;
+  border-radius: 6px;
+  margin: 4mm 0;
+  display: flex;
+  gap: 5mm;
+  align-items: flex-start;
+}
+.key-icon {
+  width: 10mm;
+  height: 10mm;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 9pt;
+  flex-shrink: 0;
+}
+.key-content { flex: 1; }
+.key-title { font-weight: 700; margin-bottom: 1mm; }
+.key-desc { font-size: 9pt; color: var(--muted); }
+
+.final-cta {
+  background: linear-gradient(135deg, var(--accent) 0%, #1a3d28 100%);
+  color: white;
+  padding: 12mm;
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 10mm;
+}
+.final-cta h3 { margin: 0 0 4mm; font-size: 16pt; }
+.final-cta p { margin: 0; opacity: 0.9; }
+
+@media screen {
+  html { background: #d0d0d0; }
+  body { margin: 0; padding: 20px 0; }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 20px;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    overflow: hidden;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<section class="page cover">
+  <div class="cover-header">
+    <div class="cover-badge">Complete System</div>
+    <h1>Food Business<br>Wholesale<br>Starter Kit</h1>
+    <p class="cover-subtitle">Prepare Your Product to Sell to Cafes, Stores, and Local Retailers</p>
+  </div>
+  <div class="cover-hero">
+    <div class="cover-icon">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="none"/>
+        <path d="M20 35 L30 20 L40 35" stroke="white" stroke-width="2.5" fill="none"/>
+        <circle cx="30" cy="38" r="4" fill="white"/>
+        <path d="M15 45 H45" stroke="white" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+  <div class="cover-stats">
+    <div class="stat-item">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Essential Tools</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Page Count</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Ready</div>
+      <div class="stat-label">To Use</div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Complete System</span>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">What's Inside This Kit</div>
+    <ul class="toc-list">
+      <li><span><span class="toc-num">01</span> &nbsp;Wholesale Readiness Checklist</span></li>
+      <li><span><span class="toc-num">02</span> &nbsp;Retail Buyer Pitch Email</span></li>
+      <li><span><span class="toc-num">03</span> &nbsp;Product Spec Sheet Template</span></li>
+      <li><span><span class="toc-num">04</span> &nbsp;Case Pricing Worksheet</span></li>
+      <li><span><span class="toc-num">05</span> &nbsp;Minimum Order Policy</span></li>
+      <li><span><span class="toc-num">06</span> &nbsp;Delivery Terms Template</span></li>
+      <li><span><span class="toc-num">07</span> &nbsp;Sample Drop-Off Script</span></li>
+      <li><span><span class="toc-num">08</span> &nbsp;Store Follow-Up Sequence</span></li>
+      <li><span><span class="toc-num">09</span> &nbsp;Wholesale Profit Calculator</span></li>
+      <li><span><span class="toc-num">10</span> &nbsp;Retail Display Checklist</span></li>
+    </ul>
+  </div>
+
+  <div class="section-header">
+    <h2>Your Complete Wholesale Launch System</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Everything you need to get your food product into local cafes, stores, and retailers. This kit walks you through the entire wholesale process from preparation to profit.</p>
+
+  <div class="grid-2">
+    <div>
+      <h3 style="font-size: 11pt; color: var(--accent); margin-bottom: 4mm;">Who This Kit Is For</h3>
+      <ul style="list-style: none; margin: 0; padding: 0;">
+        <li style="padding: 2mm 0; font-size: 10pt;">&#10003; &nbsp;Artisan food makers ready to scale</li>
+        <li style="padding: 2mm 0; font-size: 10pt;">&#10003; &nbsp;Small batch producers seeking retail placement</li>
+        <li style="padding: 2mm 0; font-size: 10pt;">&#10003; &nbsp;Home cooks turning hobbies into businesses</li>
+        <li style="padding: 2mm 0; font-size: 10pt;">&#10003; &nbsp;Farmers with value-added products</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 11pt; color: var(--accent); margin-bottom: 4mm;">What You'll Achieve</h3>
+      <ul style="list-style: none; margin: 0; padding: 0;">
+        <li style="padding: 2mm 0; font-size: 10pt;">&#10003; &nbsp;Land your first wholesale accounts</li>
+        <li style="padding: 2mm 0; font-size: 10pt;">&#10003; &nbsp;Price products profitably for retail</li>
+        <li style="padding: 2mm 0; font-size: 10pt;">&#10003; &nbsp;Present professionally to buyers</li>
+        <li style="padding: 2mm 0; font-size: 10pt;">&#10003; &nbsp;Build sustainable wholesale channels</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-card" style="margin-top: 10mm;">
+    <h4>How to Use This Kit</h4>
+    <p>Work through each section in order. The checklist helps you prepare, the templates let you customize, and the calculator ensures profitability. Every tool is ready to copy and use.</p>
+  </div>
+
+  <div class="running-footer">Page 2</div>
+</section>
+
+<!-- SECTION 1: WHOLESALE READINESS CHECKLIST -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 01</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 01 of 10</div>
+    <h2>Wholesale Readiness Checklist</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Before approaching retailers, ensure you have everything in place. This checklist covers the essential requirements for successful wholesale partnerships.</p>
+
+  <ul class="checklist">
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Product Compliance & Food Safety</div>
+        <div class="check-detail">FDA registration, state licensing, allergen labeling, proper packaging for retail shelves</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Labeling Requirements</div>
+        <div class="check-detail">Nutrition facts panel, ingredient list, net weight, manufacturer info, barcode (UPC/EAN)</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Shelf-Stable Packaging</div>
+        <div class="check-detail">Retail-ready packaging that stands up on shelves, maintains freshness, includes proper seals</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Case Pack Quantities</div>
+        <div class="check-detail">Defined case sizes (6, 12, 24 units) with consistent count and easy-to-open packaging</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Pricing Structure</div>
+        <div class="check-detail">Wholesale price, retail price, case price calculated. Profit margins verified.</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Minimum Order Requirements</div>
+        <div class="check-detail">Established minimum quantities per order with clear terms</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Delivery Logistics</div>
+        <div class="check-detail">Confirmed delivery schedule, cold chain capability if needed, reliable transportation</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Inventory Systems</div>
+        <div class="check-detail">Track stock levels, reorder points established, ability to fulfill orders consistently</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Product Spec Sheet</div>
+        <div class="check-detail">Complete spec sheet ready for buyers with all product details</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Sample Products Prepared</div>
+        <div class="check-detail">Fresh samples packaged for buyer meetings and store tastings</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="info-card">
+    <h4>Pro Tip: The 80/20 Rule</h4>
+    <p>Most successful wholesale launches come from targeting 20% of the retailers who will generate 80% of your sales. Focus on stores that align with your product's quality positioning.</p>
+  </div>
+
+  <div class="running-footer">Page 3</div>
+</section>
+
+<!-- SECTION 2: RETAIL BUYER PITCH EMAIL -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 02</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 02 of 10</div>
+    <h2>Retail Buyer Pitch Email</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Your first impression matters. Use this proven email template to introduce your product to retail buyers. Personalize the highlighted sections before sending.</p>
+
+  <div class="email-template">
+    <div class="email-header">Subject Line Options:</div>
+    <div class="email-body" style="background: var(--warm-light);">
+      <p style="margin: 0 0 4mm;"><strong>Option A:</strong> Local [Product Type] Perfect for [Store Name]</p>
+      <p style="margin: 0;"><strong>Option B:</strong> Partnership Opportunity - Handcrafted [Product Category]</p>
+      <p style="margin: 4mm 0 0;"><strong>Option C:</strong> Quick question about stocking local artisan products</p>
+    </div>
+  </div>
+
+  <div class="email-template">
+    <div class="email-header">Email Body:</div>
+    <div class="email-body">
+      <p>Dear <span class="email-field">[Buyer's Name / Category Manager]</span>,</p>
+
+      <p style="margin-top: 6mm;">I noticed <span class="email-field">[Store Name]</span> carries local and artisanal products, and I wanted to reach out about my line of <span class="email-field">[Product Type]</span>.</p>
+
+      <p style="margin-top: 6mm;"><strong>What makes [Your Product] different:</strong></p>
+      <p>-[<span class="email-field">Key differentiator #1 - e.g., Small batch, handmade, unique flavor profile</span>]</p>
+      <p>-[<span class="email-field">Key differentiator #2 - e.g., Made with locally-sourced ingredients</span>]</p>
+      <p>-[<span class="email-field">Key differentiator #3 - e.g., Award-winning recipe, proven seller</span>]</p>
+
+      <p style="margin-top: 6mm;">We're currently in <span class="email-field">[Number]</span> stores including <span class="email-field">[Local Notable Store or Similar Chain]</span> and consistently see <span class="email-field">[X weeks]</span> sell-through on our products.</p>
+
+      <p style="margin-top: 6mm;">I've attached our product spec sheet with wholesale pricing. I'd love to send samples so you can experience the quality firsthand.</p>
+
+      <p style="margin-top: 6mm;">Would you have 10 minutes this week for a quick call or would you prefer I stop by with samples?</p>
+
+      <p style="margin-top: 8mm;">Best regards,<br>
+      <span class="email-field">[Your Name]</span><br>
+      <span class="email-field">[Your Business Name]</span><br>
+      <span class="email-field">[Phone Number]</span><br>
+      <span class="email-field">[Website / Social Media]</span></p>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <div class="key-icon">!</div>
+    <div class="key-content">
+      <div class="key-title">Follow Up Strategy</div>
+      <div class="key-desc">If no response within 5 business days, send a brief follow-up: "Just checking in - happy to resend samples anytime." Keep it short and helpful.</div>
+    </div>
+  </div>
+
+  <div class="running-footer">Page 4</div>
+</section>
+
+<!-- SECTION 3: PRODUCT SPEC SHEET TEMPLATE -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 03</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 03 of 10</div>
+    <h2>Product Spec Sheet Template</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">The spec sheet is your product's resume. Buyers use this to make stocking decisions. Make it professional, complete, and visually appealing.</p>
+
+  <div class="template-box">
+    <div class="template-label">Product Name</div>
+    <div class="template-field" style="font-size: 14pt; font-weight: 600; color: var(--ink);">[Product Name - Be Descriptive & Memorable]</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Specification</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Product Category</strong></td><td>[Category - e.g., Artisanal Sauces, Gourmet Jams, Specialty Crackers]</td></tr>
+      <tr><td><strong>Unit Size</strong></td><td>[Net weight / volume - e.g., 8 oz / 227g]</td></tr>
+      <tr><td><strong>Case Pack</strong></td><td>[X] units per case</td></tr>
+      <tr><td><strong>Case Dimensions</strong></td><td>[L x W x H inches]</td></tr>
+      <tr><td><strong>Case Weight</strong></td><td>[X] lbs</td></tr>
+      <tr><td><strong>Shelf Life</strong></td><td>[X] months from production date</td></tr>
+      <tr><td><strong>Storage Requirements</strong></td><td>[Ambient / Refrigerated / Frozen]</td></tr>
+      <tr><td><strong>Country of Origin</strong></td><td>[Country]</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin: 8mm 0 4mm;">Pricing</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Price Level</th>
+        <th>Amount</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Wholesale Price (per unit)</strong></td><td>$[X.XX]</td><td>Your cost to retailer</td></tr>
+      <tr><td><strong>Case Price (wholesale)</strong></td><td>$[X.XX]</td><td>[X] units × wholesale price</td></tr>
+      <tr><td><strong>MSRP / Retail Price</strong></td><td>$[X.XX]</td><td>Suggested retail price</td></tr>
+      <tr><td><strong>Retailer Margin</strong></td><td>[X]%</td><td>Typical: 40-50%</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin: 8mm 0 4mm;">Ingredients</h3>
+  <div class="template-box">
+    <div class="template-field">[Full ingredient list with allergen declaration]</div>
+  </div>
+
+  <div class="info-card">
+    <h4>Pro Tip: Include High-Quality Photos</h4>
+    <p>Attach 2-3 high-resolution photos: 1) Product on plain background, 2) Product in use/lifestyle shot, 3) Packaging detail. Buyers make faster decisions with visual product information.</p>
+  </div>
+
+  <div class="running-footer">Page 5</div>
+</section>
+
+<!-- SECTION 4: CASE PRICING WORKSHEET -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 04</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 04 of 10</div>
+    <h2>Case Pricing Worksheet</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Understanding your numbers is essential for profitable wholesale. Use this worksheet to calculate your case pricing and margins.</p>
+
+  <div class="calculator-box">
+    <h3 style="font-size: 12pt; color: var(--ink); margin: 0 0 6mm;">Step 1: Calculate Your Cost Per Unit</h3>
+    <div class="calc-row">
+      <span class="calc-label">Ingredients & Packaging Cost</span>
+      <span class="calc-value">$ [_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Labor Cost</span>
+      <span class="calc-value">$ [_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Overhead Allocation (10-15%)</span>
+      <span class="calc-value">$ [_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Total Cost Per Unit</span>
+      <span class="calc-value" style="color: var(--warm);">$ [_____]</span>
+    </div>
+  </div>
+
+  <div class="calculator-box">
+    <h3 style="font-size: 12pt; color: var(--ink); margin: 0 0 6mm;">Step 2: Set Your Wholesale Price</h3>
+    <div class="calc-row">
+      <span class="calc-label">Target Profit Margin</span>
+      <span class="calc-value">[___]%</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Wholesale Price Per Unit</span>
+      <span class="calc-value">$ [_____]</span>
+    </div>
+  </div>
+
+  <div class="calculator-box">
+    <h3 style="font-size: 12pt; color: var(--ink); margin: 0 0 6mm;">Step 3: Calculate Case Price</h3>
+    <div class="calc-row">
+      <span class="calc-label">Units Per Case</span>
+      <span class="calc-value">[___] units</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Wholesale Case Price</span>
+      <span class="calc-value">$ [_____]</span>
+    </div>
+  </div>
+
+  <div class="calculator-box">
+    <h3 style="font-size: 12pt; color: var(--ink); margin: 0 0 6mm;">Step 4: Retailer Settings</h3>
+    <div class="calc-row">
+      <span class="calc-label">Suggested Retail Price (MSRP)</span>
+      <span class="calc-value">$ [_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Retailer Margin</span>
+      <span class="calc-value">[___]%</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Retailer Cost (from you)</span>
+      <span class="calc-value">$ [_____]</span>
+    </div>
+    <div class="calc-row calc-total">
+      <span class="calc-label">Your Net Profit Per Case</span>
+      <span class="calc-value">$ [_____]</span>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <div class="key-icon">$</div>
+    <div class="key-content">
+      <div class="key-title">Golden Rules for Wholesale Pricing</div>
+      <div class="key-desc">Wholesale price should be 40-60% of MSRP. Retailer typically doubles your wholesale price. Always ensure your cost + profit = viable wholesale price.</div>
+    </div>
+  </div>
+
+  <div class="running-footer">Page 6</div>
+</section>
+
+<!-- SECTION 5: MINIMUM ORDER POLICY -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 05</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 05 of 10</div>
+    <h2>Minimum Order Policy</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Clear minimum order requirements protect your business and help buyers understand expectations upfront.</p>
+
+  <div class="template-box">
+    <div class="template-label">Wholesale Minimum Order Policy</div>
+    <div style="line-height: 1.8; font-size: 10pt;">
+      <p style="margin-top: 0;"><strong>Effective Date:</strong> <span class="email-field">[Date]</span></p>
+
+      <p style="margin-top: 6mm;"><strong>1. Minimum Order Requirements</strong></p>
+      <p>All wholesale orders must meet one of the following minimums:</p>
+      <p>- <strong>Order Minimum:</strong> $[Minimum Amount] per order</p>
+      <p>- <strong>Case Minimum:</strong> [Number] cases minimum per order</p>
+      <p>- <strong>Product Minimum:</strong> At least [Number] different products per order</p>
+
+      <p style="margin-top: 6mm;"><strong>2. Free Freight Threshold</strong></p>
+      <p>Orders over $[Amount] qualify for free delivery within [Geographic Area]. Orders below this threshold will incur a $[Amount] delivery fee.</p>
+
+      <p style="margin-top: 6mm;"><strong>3. Order Frequency</strong></p>
+      <p>Wholesale accounts are expected to place orders at minimum [Frequency - e.g., bi-weekly, monthly]. Accounts with no orders for [Time Period] may be converted to pre-order only status.</p>
+
+      <p style="margin-top: 6mm;"><strong>4. Lead Time</strong></p>
+      <p>Standard lead time is [Number] business days from order confirmation. Expedited orders (within [Number] days) available for a [X]% rush fee.</p>
+
+      <p style="margin-top: 6mm;"><strong>5. Payment Terms</strong></p>
+      <p>- <strong>New Accounts:</strong> Prepaid or COD for first [Number] orders</p>
+      <p>- <strong>Established Accounts:</strong> Net [Number] terms upon credit approval</p>
+      <p>- <strong>Late Payments:</strong> [X]% monthly service charge on overdue balances</p>
+
+      <p style="margin-top: 6mm;"><strong>6. Policy Exceptions</strong></p>
+      <p>Volume discounts available for orders exceeding [Number] cases. Contact us to discuss custom minimums for special circumstances.</p>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h4>Why Minimums Matter</h4>
+    <p>Minimum orders protect your profitability by ensuring each delivery covers your time and transportation costs. Without minimums, small orders can actually cost you money.</p>
+  </div>
+
+  <div class="key-point">
+    <div class="key-icon">1</div>
+    <div class="key-content">
+      <div class="key-title">Common Minimum Structures</div>
+      <div class="key-desc">Start with $200 minimum order or 6-case minimum. Adjust based on your product price point and delivery radius. New accounts may require higher minimums to offset onboarding costs.</div>
+    </div>
+  </div>
+
+  <div class="running-footer">Page 7</div>
+</section>
+
+<!-- SECTION 6: DELIVERY TERMS TEMPLATE -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 06</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 06 of 10</div>
+    <h2>Delivery Terms Template</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Clear delivery terms prevent misunderstandings and set professional expectations with your retail partners.</p>
+
+  <div class="template-box">
+    <div class="template-label">Standard Delivery Terms</div>
+    <div style="line-height: 1.8; font-size: 10pt;">
+      <p style="margin-top: 0;"><strong>[Your Business Name] Wholesale Delivery Terms</strong></p>
+
+      <p style="margin-top: 6mm;"><strong>DELIVERY SCHEDULE</strong></p>
+      <p>Deliveries are made on the following schedule:</p>
+      <p>- <strong>Regular Routes:</strong> [Days - e.g., Tuesday and Friday]</p>
+      <p>- <strong>Delivery Window:</strong> [Time - e.g., 7:00 AM - 12:00 PM]</p>
+      <p>- <strong>Advance Notice:</strong> [Number] hours minimum before delivery</p>
+
+      <p style="margin-top: 6mm;"><strong>DELIVERY AREAS</strong></p>
+      <p>We deliver to the following areas:</p>
+      <p>- <strong>Zone A (Free Delivery):</strong> [Geographic Area]</p>
+      <p>- <strong>Zone B ($[Amount] Flat Fee):</strong> [Geographic Area]</p>
+      <p>- <strong>Zone C (Custom Quote):</strong> [Areas outside standard zones]</p>
+
+      <p style="margin-top: 6mm;"><strong>ORDER REQUIREMENTS</strong></p>
+      <p>- Orders must be placed by [Day/Time - e.g., Monday 5 PM] for next delivery day</p>
+      <p>- Minimum order: $[Amount] or [Number] cases</p>
+      <p>- Special orders require [Number] days advance notice</p>
+
+      <p style="margin-top: 6mm;"><strong>PRODUCT HANDLING</strong></p>
+      <p>All products will be delivered:</p>
+      <p>- In clean, professional packaging</p>
+      <p>- With temperature-controlled vehicles where applicable</p>
+      <p>- With invoice and delivery slip</p>
+      <p>- In undamaged, shelf-ready condition</p>
+
+      <p style="margin-top: 6mm;"><strong>RECEIVING & INSPECTION</strong></p>
+      <p>Upon delivery, please:</p>
+      <p>1. Inspect products within [Number] hours</p>
+      <p>2. Note any damages on the delivery slip</p>
+      <p>3. Sign receipt with any exceptions noted</p>
+      <p>4. Store products per requirements immediately</p>
+
+      <p style="margin-top: 6mm;"><strong>RETURN & DAMAGE POLICY</strong></p>
+      <p>- Damaged goods will be credited or replaced</p>
+      <p>- Claims must be reported within [Number] hours of delivery</p>
+      <p>- Photo documentation required for damage claims</p>
+      <p>- Credits applied to next order unless otherwise requested</p>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h4>Professional Delivery = Professional Image</h4>
+    <p>Consistent, on-time deliveries with professional packaging and paperwork build buyer confidence and lead to larger, more frequent orders.</p>
+  </div>
+
+  <div class="running-footer">Page 8</div>
+</section>
+
+<!-- SECTION 7: SAMPLE DROP-OFF SCRIPT -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 07</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 07 of 10</div>
+    <h2>Sample Drop-Off Script</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">When you can't get a meeting, a strategic sample drop-off with a compelling note can open doors. Use this script to make the most of each interaction.</p>
+
+  <div class="script-box">
+    <div class="script-header">SCENARIO: In-Store Product Introduction</div>
+    <div class="script-text">
+      <p><strong>Approach the manager or key staff member:</strong></p>
+      <p style="font-style: italic; margin-left: 6mm;">"Hi, I'm [Name] with [Business Name]. We're a local artisan [product type] company, and I noticed your store features locally-made products. I brought some samples for you to try - would you have a moment?"</p>
+
+      <p style="margin-top: 6mm;"><strong>If they have time:</strong></p>
+      <p style="font-style: italic; margin-left: 6mm;">"Our products are [X key selling points - handmade, locally-sourced, award-winning, etc.]. We're currently in [X] stores and consistently hear great feedback. I'd love to set up a time to talk about carrying our line."</p>
+
+      <p style="margin-top: 6mm;"><strong>If they're busy:</strong></p>
+      <p style="font-style: italic; margin-left: 6mm;">"No problem - I'll just leave these samples with a note. Feel free to reach out if you're interested. Here's my card!"</p>
+    </div>
+  </div>
+
+  <div class="script-box">
+    <div class="script-header">SCENARIO: Leaving Samples Without Meeting</div>
+    <div class="script-text">
+      <p><strong>What to include:</strong></p>
+      <p>1. <strong>Your sample products</strong> - 1-2 best sellers, retail-ready packaging</p>
+      <p>2. <strong>A professional note card</strong> - Handwritten or printed</p>
+      <p>3. <strong>Your business card</strong> - With contact info and social handles</p>
+      <p>4. <strong>Product spec sheet</strong> - Leave one behind even if they don't see you</p>
+
+      <p style="margin-top: 6mm;"><strong>Note card example:</strong></p>
+      <div style="background: var(--warm-light); padding: 6mm; border-radius: 4px; font-style: italic;">
+        <p style="margin: 0;">Hi,</p>
+        <p style="margin-top: 4mm;">I stopped by to introduce our handcrafted [product type]. We make [brief differentiation].</p>
+        <p style="margin-top: 4mm;">I left samples for you to try - I'd love to chat about a potential partnership. My contact info is below.</p>
+        <p style="margin-top: 4mm;">Thank you for your time!</p>
+        <p style="margin-top: 4mm;">[Your Name]<br>[Business Name]<br>[Phone]</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <div class="key-icon">2</div>
+    <div class="key-content">
+      <div class="key-title">Follow Up is Critical</div>
+      <div class="key-desc">Mark your calendar to follow up 2-3 days after any drop-off. A simple "Just checking in - did you have a chance to try the samples?" can convert many cold drops into warm leads.</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h4>The 3-Touch Rule</h4>
+    <p>Most successful wholesale relationships require at least 3 touchpoints before a buyer commits. Don't give up after one attempt - sample drop, follow-up call, another drop with new product seasons work well.</p>
+  </div>
+
+  <div class="running-footer">Page 9</div>
+</section>
+
+<!-- SECTION 8: STORE FOLLOW-UP SEQUENCE -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 08</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 08 of 10</div>
+    <h2>Store Follow-Up Sequence</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Consistent follow-up transforms cold prospects into active accounts. Use this proven sequence to stay on buyers' radar without being pushy.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-day">Day 1 - Initial Contact</div>
+      <div class="timeline-title">Sample Delivery or Email</div>
+      <div class="timeline-desc">Send pitch email with product info, include samples if possible, attach spec sheet</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-day">Day 3-5 - First Follow-Up</div>
+      <div class="timeline-title">Call or Voicemail</div>
+      <div class="timeline-desc">"Just checking in on the samples - happy to answer any questions or bring more"</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-day">Day 10 - Second Follow-Up</div>
+      <div class="timeline-title">Email with Update</div>
+      <div class="timeline-desc">Share social proof - "We just got into [Store Name]" or "Customer feedback survey results"</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-day">Day 18 - Third Follow-Up</div>
+      <div class="timeline-title">Offer Value</div>
+      <div class="timeline-desc">"Would you like me to run a tasting at your location? On us - no commitment required"</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-day">Day 30 - Final Check-In</div>
+      <div class="timeline-title">Decision Request</div>
+      <div class="timeline-desc">"Wanted to check if wholesale is a fit right now. Happy to revisit in [Season/Q4/etc]"</div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin: 8mm 0 4mm;">Follow-Up Email Templates</h3>
+
+  <div class="email-template">
+    <div class="email-header">Follow-Up #1 (Day 3-5):</div>
+    <div class="email-body">
+      <p style="margin: 0;">Subject: Quick check-in on [Product Name] samples</p>
+      <p style="margin-top: 6mm;">Hi [Name],</p>
+      <p style="margin-top: 4mm;">Just wanted to make sure you received the samples I sent over. I'd love to hear your thoughts and answer any questions about our wholesale program.</p>
+      <p style="margin-top: 4mm;">Would you have 10 minutes this week for a quick call?</p>
+      <p style="margin-top: 6mm;">Best,<br>[Your Name]</p>
+    </div>
+  </div>
+
+  <div class="email-template">
+    <div class="email-header">Follow-Up #2 (Day 10):</div>
+    <div class="email-body">
+      <p style="margin: 0;">Subject: Exciting news from [Your Business]</p>
+      <p style="margin-top: 6mm;">Hi [Name],</p>
+      <p style="margin-top: 4mm;">Quick update - we just launched at [Notable Store/Location] and customers have been loving [Product]. I thought of you because your store has a similar customer base.</p>
+      <p style="margin-top: 4mm;">Still happy to send more samples or arrange a tasting if you're interested.</p>
+      <p style="margin-top: 6mm;">Best,<br>[Your Name]</p>
+    </div>
+  </div>
+
+  <div class="running-footer">Page 10</div>
+</section>
+
+<!-- SECTION 9: WHOLESALE PROFIT CALCULATOR -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 09</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 09 of 10</div>
+    <h2>Wholesale Profit Calculator</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Know your numbers before you negotiate. This calculator helps you understand the true profitability of each wholesale account.</p>
+
+  <div class="calculator-box" style="background: linear-gradient(135deg, #f0f7f2 0%, #e8f0e8 100%);">
+    <h3 style="font-size: 12pt; color: var(--accent); margin: 0 0 8mm;">Product Economics</h3>
+    <div class="calc-row">
+      <span class="calc-label">Cost to Produce One Unit</span>
+      <span>$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Wholesale Price Per Unit</span>
+      <span>$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Gross Profit Per Unit</span>
+      <span style="color: var(--accent);">$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Gross Margin %</span>
+      <span>[___]%</span>
+    </div>
+  </div>
+
+  <div class="calculator-box" style="background: linear-gradient(135deg, #faf5f0 0%, #f5ebe0 100%);">
+    <h3 style="font-size: 12pt; color: var(--warm); margin: 0 0 8mm;">Case Economics</h3>
+    <div class="calc-row">
+      <span class="calc-label">Units Per Case</span>
+      <span>[___]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Cost Per Case</span>
+      <span>$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Wholesale Case Price</span>
+      <span>$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Gross Profit Per Case</span>
+      <span style="color: var(--warm);">$[_____]</span>
+    </div>
+  </div>
+
+  <div class="calculator-box" style="background: linear-gradient(135deg, #e8f0f7 0%, #dce8f2 100%);">
+    <h3 style="font-size: 12pt; color: #1565c0; margin: 0 0 8mm;">Delivery Costs</h3>
+    <div class="calc-row">
+      <span class="calc-label">Average Delivery Time (hours)</span>
+      <span>[___]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Hourly Cost of Delivery</span>
+      <span>$[_____]/hr</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Fuel & Vehicle Cost</span>
+      <span>$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Total Delivery Cost</span>
+      <span style="color: #1565c0;">$[_____]</span>
+    </div>
+  </div>
+
+  <div class="calculator-box" style="background: var(--ink); color: white;">
+    <h3 style="font-size: 12pt; margin: 0 0 8mm;">Net Profit Analysis</h3>
+    <div class="calc-row">
+      <span class="calc-label">Gross Profit Per Case</span>
+      <span>$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Minus Delivery Cost</span>
+      <span>-$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Net Profit Per Case</span>
+      <span style="font-size: 16pt;">$[_____]</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Minimum Cases to Break Even</span>
+      <span>[___] cases</span>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <div class="key-icon">!</div>
+    <div class="key-content">
+      <div class="key-title">Break-Even Calculation</div>
+      <div class="key-desc">If your delivery cost is $50 per trip and your profit per case is $25, you need to deliver at least 2 cases per stop to break even on delivery costs alone.</div>
+    </div>
+  </div>
+
+  <div class="running-footer">Page 11</div>
+</section>
+
+<!-- SECTION 10: RETAIL DISPLAY CHECKLIST -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Section 10</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">Section 10 of 10</div>
+    <h2>Retail Display Checklist</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Your product's placement and presentation directly impact sales. Use this checklist to ensure your product has the best chance of flying off the shelf.</p>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin-bottom: 4mm;">Placement Checklist</h3>
+  <ul class="checklist">
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Eye-Level Positioning</div>
+        <div class="check-detail">Product is at eye level or on the primary shelf customers notice first</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Category Placement</div>
+        <div class="check-detail">Placed in the correct product category alongside similar items</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Facing Direction</div>
+        <div class="check-detail">Product front is facing outward, label visible and readable</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Sufficient Quantity</div>
+        <div class="check-detail">At least 3-6 units on shelf to create visual impact and prevent empty shelf syndrome</div>
+      </div>
+    </li>
+  </ul>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin: 8mm 0 4mm;">Display Appearance</h3>
+  <ul class="checklist">
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Clean Shelf Presentation</div>
+        <div class="check-detail">Area around product is clean, tidy, and free of competing materials</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Price Tag Visible</div>
+        <div class="check-detail">MSRP clearly marked and readable, positioned on shelf or product</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Product Not Damaged</div>
+        <div class="check-detail">No dented cans, torn packaging, or expired products on shelf</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Signage Present</div>
+        <div class="check-detail">Any point-of-sale materials, shelf talkers, or feature signs in place</div>
+      </div>
+    </li>
+  </ul>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin: 8mm 0 4mm;">Stock Maintenance</h3>
+  <ul class="checklist">
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Rotation Compliance</div>
+        <div class="check-detail">FIFO rotation followed, older products in front</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Restock Schedule</div>
+        <div class="check-detail">Store knows restock schedule and has contact for quick reorder</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Planogram Adherence</div>
+        <div class="check-detail">Product is in the location specified by store planogram</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="info-card">
+    <h4>Display Tip: The Rule of Three</h4>
+    <p>Products with at least 3 units on display sell faster than singles. Create visual mass with proper facing and stacking. A lonely single unit signals low demand to customers.</p>
+  </div>
+
+  <div class="running-footer">Page 12</div>
+</section>
+
+<!-- BONUS CONTENT: QUICK START GUIDE -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Resources</span>
+  </div>
+
+  <div class="section-header">
+    <h2>Quick Start Action Plan</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="lead">Start here. Complete these steps in order to launch your wholesale program within 30 days.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-day">Week 1</div>
+      <div class="timeline-title">Preparation</div>
+      <div class="timeline-desc">Complete the readiness checklist. Finalize pricing with the worksheet. Prepare samples and spec sheets.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-day">Week 2</div>
+      <div class="timeline-title">Outreach</div>
+      <div class="timeline-desc">Send 20+ pitch emails using the template. Make calls to top target stores. Begin sample drop-offs.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-day">Week 3</div>
+      <div class="timeline-title">Follow-Up</div>
+      <div class="timeline-desc">Execute follow-up sequence. Schedule tasting events. Negotiate first orders.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-day">Week 4</div>
+      <div class="timeline-title">Launch</div>
+      <div class="timeline-desc">Deliver first orders. Ensure perfect display. Begin relationship building with buyers.</div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin: 10mm 0 4mm;">Recommended Target Stores</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Store Type</th>
+        <th>Why Target Them</th>
+        <th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Independent Grocers</td><td>Local feel, flexible buyers, community focus</td><td><span class="pill pill-green">High</span></td></tr>
+      <tr><td>Cafes & Coffee Shops</td><td>Consistent traffic, impulse purchases, repeat customers</td><td><span class="pill pill-green">High</span></td></tr>
+      <tr><td>Specialty Food Stores</td><td>Quality-focused customers, higher price tolerance</td><td><span class="pill pill-green">High</span></td></tr>
+      <tr><td>Gift Shops</td><td>Premium positioning, gift-giving occasions</td><td><span class="pill pill-blue">Medium</span></td></tr>
+      <tr><td>Farmers Markets (Retail)</td><td>Test products, build awareness, direct feedback</td><td><span class="pill pill-blue">Medium</span></td></tr>
+      <tr><td>Hotels & Hospitality</td><td>Volume potential, premium branding</td><td><span class="pill pill-amber">Lower</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="final-cta">
+    <h3>Your Wholesale Journey Starts Here</h3>
+    <p>Use every template in this kit as a starting point. Customize for your products, your market, and your customers. The key to wholesale success is consistency - keep reaching out, keep following up, and keep perfecting your approach.</p>
+  </div>
+
+  <div class="running-footer">Page 13</div>
+</section>
+
+<!-- RESOURCES PAGE -->
+<section class="page">
+  <div class="running-header">
+    <span class="left">Food Business Wholesale Starter Kit</span>
+    <span class="right">Resources</span>
+  </div>
+
+  <div class="section-header">
+    <h2>Essential Resources</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin-bottom: 4mm;">Pricing Best Practices</h3>
+  <div class="grid-2">
+    <div class="template-box">
+      <div class="template-label">Wholesale Price Formula</div>
+      <p style="font-size: 10pt; line-height: 1.6; margin: 0;">
+        <strong>Wholesale Price</strong> = (Cost + Labor + Overhead) ÷ (1 - Desired Margin)<br><br>
+        <strong>Example:</strong><br>
+        Cost = $4.00<br>
+        Target 40% margin<br>
+        Wholesale = $4.00 ÷ 0.60 = $6.67
+      </p>
+    </div>
+    <div class="template-box">
+      <div class="template-label">Retail Price Formula</div>
+      <p style="font-size: 10pt; line-height: 1.6; margin: 0;">
+        <strong>Retail Price</strong> = Wholesale Price × 2 (or retailer margin-based)<br><br>
+        <strong>Example:</strong><br>
+        Wholesale = $6.67<br>
+        Retail = $6.67 × 2.0 = $13.33<br>
+        Retailer margin = 50%
+      </p>
+    </div>
+  </div>
+
+  <h3 style="font-size: 11pt; color: var(--accent); margin: 8mm 0 4mm;">Common Mistakes to Avoid</h3>
+  <ul class="checklist">
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Pricing Too Low</div>
+        <div class="check-detail">Undervaluing your product to "get in" leads to unsustainability. Price for profit from day one.</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Not Following Up</div>
+        <div class="check-detail">Most sales happen after the 5th touchpoint. Don't give up after one "no."</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Irregular Deliveries</div>
+        <div class="check-detail">Buyers need reliability. Missing deliveries destroys trust quickly.</div>
+      </div>
+    </li>
+    <li>
+      <div class="checkbox"></div>
+      <div class="check-content">
+        <div class="check-title">Poor Packaging</div>
+        <div class="check-detail">Retail packaging must survive shelving, customers, and shelf life. Invest in quality.</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="info-card">
+    <h4>Success Metrics to Track</h4>
+    <p>&#10003; Orders per account per month &nbsp;&nbsp; &#10003; Average order value<br>
+    &#10003; Sell-through rate per store &nbsp;&nbsp; &#10003; Delivery cost per case<br>
+    &#10003; Time from first contact to first order &nbsp;&nbsp; &#10003; Customer retention rate</p>
+  </div>
+
+  <div class="final-cta" style="margin-top: 8mm;">
+    <h3>Ready to Scale Your Food Business?</h3>
+    <p>This kit gives you everything you need to launch and grow a profitable wholesale channel. Start implementing today, track your results, and iterate for success.</p>
+  </div>
+
+  <div class="running-footer">Page 14</div>
+</section>
+
+</body>
+</html>

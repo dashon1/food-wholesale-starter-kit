@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Business Wholesale Starter Kit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwindcss.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: { 50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-white">
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <span class="font-bold text-gray-900">Wholesale Kit</span>
+        </div>
+        <button onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})" class="bg-emerald-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+          Get Instant Access
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-emerald-50 to-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+        Complete System for Food Makers
+      </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+        Launch Your Food Product Into
+        <span class="text-emerald-500"> Wholesale Accounts</span>
+      </h1>
+      <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+        Everything you need to prepare your product for cafes, stores, and local retailers.
+        From pricing to pitch, this kit has you covered.
+      </p>
+      <button onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})" class="bg-emerald-500 text-white text-lg px-8 py-4 rounded-xl font-semibold hover:bg-emerald-600 transition-all hover:shadow-lg hover:shadow-emerald-200">
+        View Pricing Options
+      </button>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="py-8 bg-gray-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-3xl font-bold text-white mb-1">10</div>
+          <div class="text-sm text-gray-400">Professional Templates</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-white mb-1">50+</div>
+          <div class="text-sm text-gray-400">Pages of Content</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-white mb-1">1000+</div>
+          <div class="text-sm text-gray-400">Users Launched</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-white mb-1">$67</div>
+          <div class="text-sm text-gray-400">Starting Price</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Inside -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Everything You Need to Succeed</h2>
+        <p class="text-lg text-gray-600">10 essential tools to launch your wholesale business</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Wholesale Readiness Checklist</h3>
+          <p class="text-sm text-gray-500">Ensure you have everything in place before approaching retailers</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Retail Buyer Pitch Email</h3>
+          <p class="text-sm text-gray-500">Proven email template that gets responses from buyers</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Product Spec Sheet Template</h3>
+          <p class="text-sm text-gray-500">Professional spec sheet that impresses buyers</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Case Pricing Worksheet</h3>
+          <p class="text-sm text-gray-500">Calculate profitable pricing for every product</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Minimum Order Policy</h3>
+          <p class="text-sm text-gray-500">Clear terms that protect your business</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Delivery Terms Template</h3>
+          <p class="text-sm text-gray-500">Professional delivery expectations for retailers</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Sample Drop-Off Script</h3>
+          <p class="text-sm text-gray-500">Word-for-word scripts for store visits</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Store Follow-Up Sequence</h3>
+          <p class="text-sm text-gray-500">Proven follow-up system that converts prospects</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Wholesale Profit Calculator</h3>
+          <p class="text-sm text-gray-500">Know exactly how profitable each account is</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 hover:bg-emerald-50 transition-colors">
+          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-1">Retail Display Checklist</h3>
+          <p class="text-sm text-gray-500">Ensure your product looks great on shelves</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who This Is For -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Who This Kit Is For</h2>
+        <p class="text-lg text-gray-600">Perfect for food makers ready to scale beyond farmers markets</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl p-6 text-center">
+          <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Artisan Food Makers</h3>
+          <p class="text-sm text-gray-500">Small batch producers ready to grow</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center">
+          <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Home Cooks Turned Pros</h3>
+          <p class="text-sm text-gray-500">Taking your cooking to the next level</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center">
+          <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Value-Added Farmers</h3>
+          <p class="text-sm text-gray-500">Turning raw ingredients into products</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center">
+          <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Cottage Food Entrepreneurs</h3>
+          <p class="text-sm text-gray-500">Expanding beyond cottage limits</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Simple, Transparent Pricing</h2>
+        <p class="text-lg text-gray-600">Choose the package that fits your needs</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Starter -->
+        <div class="relative flex flex-col rounded-2xl p-6 border border-gray-200 bg-white hover:shadow-lg transition-all">
+          <div class="mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-gray-100 text-gray-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900">Starter Kit</h3>
+            <p class="text-sm text-gray-500 mt-1">Get started with core templates</p>
+          </div>
+
+          <div class="mb-6">
+            <div class="flex items-baseline gap-1">
+              <span class="text-4xl font-bold text-gray-900">$67</span>
+              <span class="text-gray-500">one-time</span>
+            </div>
+          </div>
+
+          <ul class="space-y-3 mb-6 flex-1">
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Wholesale Readiness Checklist</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Product Spec Sheet Template</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Case Pricing Worksheet</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Minimum Order Policy</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Delivery Terms Template</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Basic Email Templates</span>
+            </li>
+          </ul>
+
+          <button onclick="alert('Stripe checkout integration required. Add your Stripe API keys to enable payments.')" class="w-full py-3 px-4 rounded-xl font-semibold transition-all bg-gray-100 text-gray-900 hover:bg-gray-200">
+            Get Starter Access
+          </button>
+        </div>
+
+        <!-- Professional (Featured) -->
+        <div class="relative flex flex-col rounded-2xl p-6 border-2 border-emerald-500 bg-white shadow-xl shadow-emerald-100 transform scale-105">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-xs font-bold px-4 py-1 rounded-full">
+            MOST POPULAR
+          </div>
+
+          <div class="mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-emerald-100 text-emerald-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900">Professional Kit</h3>
+            <p class="text-sm text-gray-500 mt-1">Complete wholesale growth package</p>
+          </div>
+
+          <div class="mb-6">
+            <div class="flex items-baseline gap-1">
+              <span class="text-4xl font-bold text-gray-900">$99</span>
+              <span class="text-gray-500">one-time</span>
+            </div>
+          </div>
+
+          <ul class="space-y-3 mb-6 flex-1">
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Everything in Starter</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Retail Buyer Pitch Email</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Sample Drop-Off Script</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Store Follow-Up Sequence</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Wholesale Profit Calculator</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Retail Display Checklist</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">All Templates Fully Editable</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Priority Email Support</span>
+            </li>
+          </ul>
+
+          <button onclick="alert('Stripe checkout integration required. Add your Stripe API keys to enable payments.')" class="w-full py-3 px-4 rounded-xl font-semibold transition-all bg-emerald-500 text-white hover:bg-emerald-600">
+            Get Professional Access
+          </button>
+        </div>
+
+        <!-- Agency -->
+        <div class="relative flex flex-col rounded-2xl p-6 border border-gray-200 bg-white hover:shadow-lg transition-all">
+          <div class="mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-gray-100 text-gray-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900">Agency Kit</h3>
+            <p class="text-sm text-gray-500 mt-1">Ultimate toolkit with white-label rights</p>
+          </div>
+
+          <div class="mb-6">
+            <div class="flex items-baseline gap-1">
+              <span class="text-4xl font-bold text-gray-900">$199</span>
+              <span class="text-gray-500">one-time</span>
+            </div>
+          </div>
+
+          <ul class="space-y-3 mb-6 flex-1">
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Everything in Professional</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">White-Label Rights</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Client Pitch Deck</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Customizable Brand Kit</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Business Planning Workbook</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">30-Minute Strategy Call</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">1-Year Updates</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="text-gray-600">Lifetime Access</span>
+            </li>
+          </ul>
+
+          <button onclick="alert('Stripe checkout integration required. Add your Stripe API keys to enable payments.')" class="w-full py-3 px-4 rounded-xl font-semibold transition-all bg-gray-100 text-gray-900 hover:bg-gray-200">
+            Get Agency Access
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 bg-emerald-500 text-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">Why This Kit Works</h2>
+        <p class="text-lg text-emerald-100">Built from real wholesale experience</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl mb-2">Proven Templates</h3>
+          <p class="text-emerald-100">Used by 1000+ food makers</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl mb-2">Actionable Steps</h3>
+          <p class="text-emerald-100">Follow and implement immediately</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl mb-2">Real Examples</h3>
+          <p class="text-emerald-100">Based on actual successful launches</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl mb-2">Lifetime Updates</h3>
+          <p class="text-emerald-100">Stay current as markets change</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group bg-gray-50 rounded-xl">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-gray-900">
+            What's the difference between tiers?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-gray-600">The Starter tier includes core templates. Professional adds all 10 tools plus editable files. Agency adds white-label rights and strategy support.</p>
+        </details>
+        <details class="group bg-gray-50 rounded-xl">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-gray-900">
+            Can I upgrade later?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-gray-600">Yes! You can upgrade from Starter to Professional or Professional to Agency at any time for the price difference.</p>
+        </details>
+        <details class="group bg-gray-50 rounded-xl">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-gray-900">
+            How do I access the templates?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-gray-600">After purchase, you'll receive a secure download link. You can download immediately and keep forever.</p>
+        </details>
+        <details class="group bg-gray-50 rounded-xl">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-gray-900">
+            Is this suitable for any food product?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-gray-600">The templates work for most shelf-stable food products. Some specific requirements may vary by category.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900 text-white">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-6">Ready to Launch Your Wholesale Business?</h2>
+      <p class="text-xl text-gray-400 mb-10">Join 1000+ food makers who have successfully launched into retail.</p>
+      <button onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})" class="bg-emerald-500 text-white text-lg px-8 py-4 rounded-xl font-semibold hover:bg-emerald-400 transition-all">
+        Get Started Today
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 sm:px-6 lg:px-8 bg-gray-900 border-t border-gray-800">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-emerald-500 rounded flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+        <span class="text-white font-medium">Food Business Wholesale Starter Kit</span>
+      </div>
+      <p class="text-gray-500 text-sm">2026 Food Business Wholesale Kit. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
