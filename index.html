@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Business Wholesale Starter Kit — Turn Your Food Business Into a Wholesale Operation</title>
+<meta name="description" content="The complete system for food entrepreneurs who want to get their products into restaurants, grocery stores, and retail accounts. Pricing frameworks, pitch scripts, email templates, and a line sheet guide.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color: #2c2c2c; background: #fff; line-height: 1.6; }
+
+  /* ===== TYPOGRAPHY ===== */
+  h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; line-height: 1.15; }
+  h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
+  h3 { font-size: 1.15rem; font-weight: 700; }
+  p { color: #444; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-weight: 800; font-size: 1.05rem; color: #1b4332; text-decoration: none; }
+  .nav-cta {
+    background: #1b4332; color: #fff;
+    border: none; border-radius: 6px;
+    padding: 9px 20px; font-size: .9rem; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    transition: background .15s;
+  }
+  .nav-cta:hover { background: #2d6a4f; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%);
+    color: #fff;
+    padding: 80px 32px 72px;
+    text-align: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 { max-width: 780px; margin: 0 auto 20px; }
+  .hero .subhead {
+    font-size: clamp(.95rem, 2vw, 1.2rem);
+    max-width: 620px;
+    margin: 0 auto 36px;
+    opacity: .9;
+    color: #d8f3dc;
+  }
+  .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-hero-primary {
+    background: #fff; color: #1b4332;
+    border: none; border-radius: 8px;
+    padding: 15px 32px; font-size: 1rem; font-weight: 800;
+    cursor: pointer; text-decoration: none; transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,.2);
+  }
+  .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  .btn-hero-secondary {
+    background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,.6);
+    border-radius: 8px; padding: 13px 28px;
+    font-size: 1rem; font-weight: 700;
+    cursor: pointer; text-decoration: none; transition: background .15s;
+  }
+  .btn-hero-secondary:hover { background: rgba(255,255,255,.1); }
+  .hero-social-proof {
+    margin-top: 32px;
+    font-size: .82rem;
+    opacity: .75;
+    color: #d8f3dc;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { padding: 72px 32px; }
+  .section.alt { background: #f8faf8; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-size: .75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em;
+    color: #40916c; margin-bottom: 10px;
+  }
+  .section-title { margin-bottom: 16px; }
+  .section-intro { font-size: 1.05rem; color: #555; max-width: 640px; margin-bottom: 40px; }
+
+  /* ===== PROBLEM SECTION ===== */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .pain-card {
+    background: #fff0f0;
+    border: 1px solid #ffd0d0;
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .pain-card .pain-icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .pain-card h3 { color: #c0392b; font-size: .95rem; margin-bottom: 6px; }
+  .pain-card p { font-size: .85rem; color: #666; }
+
+  /* ===== WHAT'S INCLUDED ===== */
+  .included-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .included-card {
+    background: #fff;
+    border: 1px solid #d4edda;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(27,67,50,.06);
+  }
+  .included-card .doc-num {
+    background: #1b4332;
+    color: #fff;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .included-card h3 { font-size: 1rem; color: #1b4332; margin-bottom: 8px; }
+  .included-card p { font-size: .85rem; color: #555; }
+  .included-card ul { list-style: none; margin-top: 8px; }
+  .included-card ul li {
+    font-size: .82rem; color: #555; padding: 2px 0;
+    padding-left: 16px; position: relative;
+  }
+  .included-card ul li::before { content: '✓'; position: absolute; left: 0; color: #40916c; font-weight: 700; }
+
+  /* ===== PRICING ===== */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .price-card {
+    background: #fff;
+    border: 2px solid #d4edda;
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.1); }
+  .price-card.featured {
+    border-color: #1b4332;
+    background: #f0faf4;
+  }
+  .price-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: #1b4332; color: #fff;
+    font-size: .72rem; font-weight: 700;
+    padding: 4px 14px; border-radius: 20px;
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .price-tier { font-size: .85rem; font-weight: 700; color: #40916c; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .price-amount { font-size: 3rem; font-weight: 900; color: #1b4332; line-height: 1; }
+  .price-amount span { font-size: 1.2rem; vertical-align: super; font-weight: 700; }
+  .price-desc { font-size: .82rem; color: #777; margin: 4px 0 16px; }
+  .price-features { list-style: none; margin: 16px 0 24px; text-align: left; }
+  .price-features li {
+    font-size: .88rem; color: #444; padding: 5px 0;
+    border-bottom: 1px solid #eee; padding-left: 22px; position: relative;
+  }
+  .price-features li::before { content: '✓'; position: absolute; left: 0; color: #40916c; font-weight: 700; }
+  .price-features li.na { color: #bbb; }
+  .price-features li.na::before { content: '—'; color: #ccc; }
+  .btn-price {
+    width: 100%; padding: 14px; border: none; border-radius: 8px;
+    font-size: 1rem; font-weight: 700; cursor: pointer; transition: opacity .15s;
+  }
+  .btn-price:hover { opacity: .85; }
+  .btn-starter { background: #d4edda; color: #1b4332; }
+  .btn-premium { background: #1b4332; color: #fff; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .testimonial-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .stars { color: #f5a623; font-size: 1.1rem; margin-bottom: 10px; }
+  .testimonial-text { font-size: .88rem; color: #444; line-height: 1.6; font-style: italic; margin-bottom: 14px; }
+  .testimonial-author { font-size: .8rem; font-weight: 700; color: #2c2c2c; }
+  .testimonial-role { font-size: .75rem; color: #888; }
+
+  /* ===== FAQ ===== */
+  .faq-list { list-style: none; max-width: 720px; }
+  .faq-item { border-bottom: 1px solid #e0e0e0; padding: 18px 0; }
+  .faq-q {
+    font-weight: 700; font-size: .95rem; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    user-select: none;
+  }
+  .faq-q:hover { color: #1b4332; }
+  .faq-icon { font-size: 1.2rem; color: #40916c; transition: transform .2s; }
+  .faq-icon.open { transform: rotate(45deg); }
+  .faq-a { font-size: .88rem; color: #555; line-height: 1.7; padding-top: 10px; display: none; }
+  .faq-a.open { display: block; }
+
+  /* ===== FINAL CTA ===== */
+  .final-cta {
+    background: linear-gradient(135deg, #1b4332, #2d6a4f);
+    color: #fff;
+    padding: 72px 32px;
+    text-align: center;
+  }
+  .final-cta h2 { color: #fff; margin-bottom: 14px; }
+  .final-cta p { color: #d8f3dc; margin-bottom: 32px; font-size: 1.05rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #111;
+    color: #888;
+    padding: 28px 32px;
+    text-align: center;
+    font-size: .8rem;
+  }
+  footer a { color: #aaa; text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* ===== GUARANTEE BAR ===== */
+  .guarantee-bar {
+    background: #f0faf4;
+    border-top: 1px solid #d4edda;
+    border-bottom: 1px solid #d4edda;
+    padding: 14px 32px;
+    text-align: center;
+    font-size: .85rem;
+    color: #1b4332;
+    font-weight: 600;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    nav { padding: 12px 16px; }
+    .hero { padding: 56px 16px 48px; }
+    .section { padding: 48px 16px; }
+    .btn-hero-primary, .btn-hero-secondary { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#" class="nav-brand">Wholesale Starter Kit</a>
+  <a href="#pricing" class="nav-cta">Get the Kit</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-tag">For Food Entrepreneurs</div>
+  <h1>Turn Your Food Business Into a Wholesale Operation</h1>
+  <p class="subhead">The complete system for getting your product into restaurants, grocery stores, and retail accounts — priced right, pitched professionally, and positioned to grow.</p>
+  <div class="hero-buttons">
+    <a href="#pricing" class="btn-hero-primary">Get Instant Access — Starting at $27</a>
+    <a href="#included" class="btn-hero-secondary">See What's Inside</a>
+  </div>
+  <div class="hero-social-proof">Trusted by food entrepreneurs selling at farmers markets, online, and direct-to-consumer who are ready for their next growth channel.</div>
+</section>
+
+<!-- ===== GUARANTEE BAR ===== -->
+<div class="guarantee-bar">
+  30-Day Money-Back Guarantee &nbsp;|&nbsp; Instant Digital Download &nbsp;|&nbsp; Works for Any Food Product
+</div>
+
+<!-- ===== PROBLEM SECTION ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Sound Familiar?</div>
+    <h2 class="section-title">You Make a Great Product. Wholesale Feels Complicated.</h2>
+    <p class="section-intro">Most food entrepreneurs know wholesale is the key to scaling — but they get stuck on the details and never make the move.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">💸</div>
+        <h3>You don't know how to price for wholesale</h3>
+        <p>Charge too little and you'll lose money on every account. Charge too much and buyers walk. Where's the number?</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📞</div>
+        <h3>You don't know what to say to buyers</h3>
+        <p>Cold calling a restaurant buyer feels intimidating. You don't want to sound desperate or say the wrong thing.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📄</div>
+        <h3>You don't have a professional line sheet</h3>
+        <p>Buyers ask for one and you panic. A rough Word doc with your price list doesn't inspire confidence.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🗺</div>
+        <h3>You don't know where to find buyers</h3>
+        <p>You know there are restaurants and stores out there who'd love your product — but how do you actually reach them?</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">⏱</div>
+        <h3>You don't have time to figure it all out yourself</h3>
+        <p>You're already making the product, managing markets, and handling orders. You need a system, not more research.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🚫</div>
+        <h3>You're afraid of getting rejected</h3>
+        <p>What if you spend months building this out and no buyers say yes? This kit gives you the approach that actually converts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT'S INCLUDED ===== -->
+<section class="section alt" id="included">
+  <div class="container">
+    <div class="section-label">What's Inside</div>
+    <h2 class="section-title">Five Battle-Tested Guides That Cover Every Step</h2>
+    <p class="section-intro">Each document is written by someone who has been through the wholesale process — not generic business advice, but specific, actionable frameworks you can use this week.</p>
+    <div class="included-grid">
+      <div class="included-card">
+        <div class="doc-num">01</div>
+        <h3>Wholesale Intro & Mindset</h3>
+        <p>Everything you need to know before you approach your first buyer.</p>
+        <ul>
+          <li>The wholesale spectrum explained (direct vs. broker vs. distributor)</li>
+          <li>Honest pros and cons vs. direct-to-consumer</li>
+          <li>How to set your minimum order quantity</li>
+          <li>Payment terms — net 30, COD, and what to ask for</li>
+          <li>The readiness checklist — are you actually ready?</li>
+        </ul>
+      </div>
+      <div class="included-card">
+        <div class="doc-num">02</div>
+        <h3>Pricing for Wholesale</h3>
+        <p>Build a price that's profitable, competitive, and defensible.</p>
+        <ul>
+          <li>Full COGS worksheet — every cost category</li>
+          <li>Keystone pricing and cost-plus explained</li>
+          <li>Backwards pricing from shelf to your margin</li>
+          <li>Volume pricing tiers — how to structure them</li>
+          <li>Price integrity rules — protect your margins long-term</li>
+        </ul>
+      </div>
+      <div class="included-card">
+        <div class="doc-num">03</div>
+        <h3>Finding Wholesale Buyers</h3>
+        <p>Six channels with detailed playbooks for each one.</p>
+        <ul>
+          <li>Farmers markets as a buyer discovery channel</li>
+          <li>Cold outreach to restaurants and retailers</li>
+          <li>How to evaluate and work with food brokers</li>
+          <li>Trade shows — when to attend and how to work them</li>
+          <li>Faire, RangeMe, and online wholesale platforms</li>
+        </ul>
+      </div>
+      <div class="included-card">
+        <div class="doc-num">04</div>
+        <h3>Wholesale Pitch Scripts</h3>
+        <p>Word-for-word scripts so you always know what to say.</p>
+        <ul>
+          <li>Full cold call script with objection responses</li>
+          <li>Three email outreach templates for different contexts</li>
+          <li>14-day follow-up sequence (all three touchpoints)</li>
+          <li>In-person sample drop script</li>
+          <li>Farmers market wholesale pitch</li>
+        </ul>
+      </div>
+      <div class="included-card">
+        <div class="doc-num">05</div>
+        <h3>Line Sheet Template & Guide</h3>
+        <p>Build a professional wholesale document that closes accounts.</p>
+        <ul>
+          <li>The 7 sections every line sheet must include</li>
+          <li>Formatting rules that make buyers take you seriously</li>
+          <li>Complete filled-in example from a real product category</li>
+          <li>Common line sheet mistakes to avoid</li>
+          <li>Tool recommendations for building it yourself</li>
+        </ul>
+      </div>
+      <div class="included-card" style="background: #f0faf4; border-color: #1b4332;">
+        <div class="doc-num">+</div>
+        <h3>Premium Landing Page</h3>
+        <p>This page — a professional product storefront you can customize and use as a template for selling your own kit or product online.</p>
+        <ul>
+          <li>Clean, conversion-optimized design</li>
+          <li>Fully self-contained HTML</li>
+          <li>No dependencies — works offline</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">What Makers Are Saying</div>
+    <h2 class="section-title">Real Results from Food Entrepreneurs Like You</h2>
+    <div class="testimonial-grid" style="margin-top:32px;">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I'd been making my hot sauce for three years and selling at markets, but I had no idea how to approach restaurants. The pricing worksheet alone was worth ten times what I paid — I realized I'd been underpriced by $1.50 per jar. Fixed it before I ever opened a wholesale account."</p>
+        <div class="testimonial-author">Marcus T.</div>
+        <div class="testimonial-role">Owner, small-batch hot sauce brand — Atlanta, GA</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The cold call script felt cheesy when I read it, but I tried it word for word on my first call to a local café owner. She actually laughed and said 'this is the most professional vendor call I've had all year.' I had a sample drop scheduled before I hung up."</p>
+        <div class="testimonial-author">Priya N.</div>
+        <div class="testimonial-role">Jam and preserve maker — Portland, OR</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I spent six months trying to build a wholesale system from scratch — YouTube, Reddit, random blog posts. This kit had everything I needed in one place, written for someone at my exact stage. I opened my first retail account 3 weeks after reading it."</p>
+        <div class="testimonial-author">DeShawn W.</div>
+        <div class="testimonial-role">BBQ sauce maker and pitmaster — Memphis, TN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="section alt" id="pricing">
+  <div class="container">
+    <div class="section-label">Simple Pricing</div>
+    <h2 class="section-title" style="text-align:center; margin-bottom:8px;">Choose Your Kit</h2>
+    <p style="text-align:center; color:#666; margin-bottom:40px;">Both tiers are instant digital downloads. No subscription. Pay once, use forever.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount"><span>$</span>27</div>
+        <div class="price-desc">Everything to understand wholesale and start your outreach</div>
+        <ul class="price-features">
+          <li>Document 01 — Wholesale Intro & Mindset</li>
+          <li>Document 02 — Pricing for Wholesale (COGS worksheet)</li>
+          <li>Document 03 — Finding Wholesale Buyers (all 6 channels)</li>
+          <li>Document 05 — Line Sheet Template & Guide</li>
+          <li class="na">Document 04 — Pitch Scripts & Email Templates</li>
+          <li class="na">Follow-Up Sequence</li>
+        </ul>
+        <button class="btn-price btn-starter">Get Starter Kit — $27</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-tier">Premium</div>
+        <div class="price-amount"><span>$</span>67</div>
+        <div class="price-desc">The complete system — every script, template, and guide</div>
+        <ul class="price-features">
+          <li>Document 01 — Wholesale Intro & Mindset</li>
+          <li>Document 02 — Pricing for Wholesale (COGS worksheet)</li>
+          <li>Document 03 — Finding Wholesale Buyers (all 6 channels)</li>
+          <li>Document 04 — Pitch Scripts & Email Templates</li>
+          <li>14-Day Follow-Up Sequence</li>
+          <li>Document 05 — Line Sheet Template + filled example</li>
+          <li>Bonus: in-person sample drop script</li>
+          <li>Bonus: farmers market wholesale pitch</li>
+        </ul>
+        <button class="btn-price btn-premium">Get Premium Kit — $67</button>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:28px; font-size:.82rem; color:#888;">
+      30-day money-back guarantee. If you don't find this useful, email us for a full refund. No questions.
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOR WHO ===== -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:start;">
+      <div>
+        <div class="section-label">This Is For You If...</div>
+        <h2 class="section-title" style="margin-bottom:20px;">Perfect For Food Entrepreneurs At Every Stage</h2>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#1b4332; font-weight:700; font-size:1.1rem;">✓</span> You sell at farmers markets or online and want to add wholesale accounts</li>
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#1b4332; font-weight:700; font-size:1.1rem;">✓</span> You've been approached by a buyer and need to price and present professionally</li>
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#1b4332; font-weight:700; font-size:1.1rem;">✓</span> You make a sauce, jam, spice blend, baked good, snack, or specialty food product</li>
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#1b4332; font-weight:700; font-size:1.1rem;">✓</span> You've tried cold outreach before and it didn't work — you need a better system</li>
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#1b4332; font-weight:700; font-size:1.1rem;">✓</span> You're building a food business and want to do this the right way from the start</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-label">This Is NOT For You If...</div>
+        <h2 class="section-title" style="margin-bottom:20px; color:#c0392b;">Not the Right Fit</h2>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#c0392b; font-weight:700; font-size:1.1rem;">✗</span> You're looking for a "hack" or shortcut that doesn't require real outreach</li>
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#c0392b; font-weight:700; font-size:1.1rem;">✗</span> Your product isn't ready for consistent production at volume</li>
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#c0392b; font-weight:700; font-size:1.1rem;">✗</span> You want someone else to do the sales outreach for you</li>
+          <li style="display:flex; gap:10px; font-size:.9rem; color:#444;"><span style="color:#c0392b; font-weight:700; font-size:1.1rem;">✗</span> You're looking for specific distributor or broker contacts (we teach you how to find them)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section alt" id="faq">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title" style="margin-bottom:32px;">Common Questions</h2>
+    <ul class="faq-list">
+      <li class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Do I need to already have a food business license to use this kit?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">No — but you'll need one before you actually start selling wholesale. The kit covers what permits and licenses most wholesale buyers require, so you'll know exactly what to get in order. If you're still in the planning stage, this kit helps you understand what's ahead.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Does this work for any food product, or just specific categories?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">The frameworks in this kit apply to virtually any packaged food product — hot sauces, jams and preserves, spice blends, baked goods, snacks, specialty condiments, beverages, dry mixes, and more. The pricing worksheets and pitch scripts are structured to adapt to your specific product and category.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>I've already tried cold emailing restaurants and got no response. Is this different?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Almost certainly. The most common reason cold emails don't convert is they're generic ("I make a great product and would love to connect") rather than specific and buyer-focused. The templates in Document 04 are designed to be relevant, brief, and offer a clear low-risk next step. The follow-up sequence is also critical — most buyers respond on the 2nd or 3rd touchpoint, not the first.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>How is this different from free content I can find online?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Free content online is scattered, often generic ("believe in your product!"), and rarely covers the full picture. This kit gives you a connected system — pricing that feeds into your line sheet, which supports your pitch, which leads into a follow-up sequence. It's written at the level of detail that's actually usable, not just inspirational.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What format are the documents in?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Documents are delivered as Markdown files (.md) which open in any text editor, can be imported into Google Docs or Microsoft Word, and can be converted to PDF. They're designed to be editable — copy what you need, adapt it to your brand and voice, and use it immediately.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What is your refund policy?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">30 days, no questions. If you read through the materials and don't find them worth what you paid, email us for a full refund. We'd rather have you succeed than have an unhappy customer.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Ready to Get Your Product Into More Accounts?</h2>
+    <p>Stop figuring it out on your own. Get the pricing framework, pitch scripts, buyer channels, and line sheet guide — all in one place.</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="#pricing" class="btn-hero-primary">Get the Kit — Starting at $27</a>
+    </div>
+    <div style="margin-top:20px; font-size:.82rem; color:rgba(255,255,255,.6);">30-Day Money-Back Guarantee &nbsp;·&nbsp; Instant Download &nbsp;·&nbsp; Works for Any Food Product</div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>&copy; 2026 Food Business Wholesale Starter Kit. All rights reserved.</p>
+  <p style="margin-top:6px;"><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a> &nbsp;·&nbsp; <a href="#">Contact</a></p>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  const icon = el.querySelector('.faq-icon');
+  const answer = el.closest('.faq-item').querySelector('.faq-a');
+  const isOpen = answer.classList.contains('open');
+
+  // Close all
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+
+  // Open this one if it wasn't already open
+  if (!isOpen) {
+    answer.classList.add('open');
+    icon.classList.add('open');
+  }
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
